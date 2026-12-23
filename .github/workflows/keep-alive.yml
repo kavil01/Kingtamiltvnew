@@ -1,0 +1,13 @@
+name: Keep VPS Alive
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping ngrok M3U8
+        run: |
+          curl -s https://riverbank-favorably-shorten.ngrok-free.dev/live/live.m3u8
+          echo "VPS Awake!"
